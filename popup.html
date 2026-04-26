@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Application Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <div class="header">
+    <div class="header-icon">📋</div>
+    <div>
+      <h1>Job Application Tracker</h1>
+      <p>Review details, attach resume, and save.</p>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ── Loading spinner (shown while content.js runs) ──────────────── -->
+    <div id="loading">
+      <div class="spinner"></div>
+      <span>Scanning job posting…</span>
+    </div>
+
+    <!-- ── Error banner ────────────────────────────────────────────────── -->
+    <div id="error-banner" role="alert">
+      <span class="error-icon">⚠️</span>
+      <span id="error-text"></span>
+    </div>
+
+    <!-- ── Saving overlay (shown while uploading/saving) ──────────────── -->
+    <div id="saving-overlay">
+      <div class="spinner"></div>
+      <span>Saving application…</span>
+      <span class="saving-steps" id="saving-step">Authenticating with Google…</span>
+    </div>
+
+    <!-- ── Main form ───────────────────────────────────────────────────── -->
+    <div id="form">
+
+      <!-- Date Applied (read-only display) -->
+      <div class="field-group">
+        <label>Date Applied</label>
+        <span class="date-badge" id="date-applied-display"></span>
+        <!-- Hidden input carries the value to popup.js -->
+        <input type="hidden" id="date-applied" />
+      </div>
+
+      <!-- Company -->
+      <div class="field-group">
+        <label for="company">Company</label>
+        <input
+          type="text"
+          id="company"
+          placeholder="e.g. Acme Corp"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Job Title -->
+      <div class="field-group">
+        <label for="job-title">Job Title</label>
+        <input
+          type="text"
+          id="job-title"
+          placeholder="e.g. Software Engineer"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Job URL -->
+      <div class="field-group">
+        <label for="job-url">Job URL</label>
+        <input
+          type="url"
+          id="job-url"
+          placeholder="https://…"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Job Description -->
+      <div class="field-group">
+        <label for="job-description">Job Description</label>
+        <textarea
+          id="job-description"
+          placeholder="Paste or edit the job description…"
+        ></textarea>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Resume Upload
+           We use drag-and-drop + clipboard paste instead of a file dialog
+           because any OS file picker (including showOpenFilePicker) closes
+           Chrome extension popups the moment it opens. -->
+      <div class="field-group">
+        <label>Resume</label>
+        <div id="drop-zone" class="drop-zone" tabindex="0">
+          <div class="drop-icon">📄</div>
+          <div class="drop-main">Drag file here &nbsp;·&nbsp; or paste it</div>
+          <div class="drop-hint">
+            Copy file in Finder / Explorer → click here → <kbd>⌘V</kbd> / <kbd>Ctrl+V</kbd><br>
+            Accepts .pdf · .doc · .docx
+          </div>
+        </div>
+        <div id="file-name">No file selected</div>
+      </div>
+
+      <!-- Save button -->
+      <button id="save-btn">Save Application</button>
+
+    </div><!-- /#form -->
+
+    <!-- ── Success screen ──────────────────────────────────────────────── -->
+    <div id="success-msg">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Application Saved!</div>
+      <div class="success-subtitle">
+        Your resume was uploaded to Google Drive and the job details were saved to Google Sheets.
+      </div>
+      <a id="drive-link" target="_blank" rel="noopener noreferrer">Open resume in Drive ↗</a>
+      <button id="track-another-btn">Track Another Application</button>
+    </div>
+
+  </div><!-- /.content -->
+
+  <script src="popup.js"></script>
+</body>
+</html>
